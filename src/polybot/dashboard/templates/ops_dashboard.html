@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POLYBOT OPS</title>
+  <link rel="stylesheet" href="/static/ops_dashboard.css?v={{ asset_version }}">
+</head>
+<body>
+  <main id="page">
+    <header class="topbar">
+      <div class="brand">POLYBOT OPS</div>
+      <div class="meta">AS OF <span id="asof">—</span></div>
+      <div class="meta">MODE <span id="mode">—</span></div>
+    </header>
+
+    <section class="card">
+      <h2>Drift Flags</h2>
+      <div id="flags" class="stack dim">loading…</div>
+    </section>
+
+    <section class="card">
+      <h2>Services</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Running</th>
+            <th>Workers</th>
+            <th>Chain Procs</th>
+            <th>Kill Command</th>
+          </tr>
+        </thead>
+        <tbody id="services">
+          <tr><td colspan="5" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Gate Snapshot</h2>
+      <table class="table">
+        <tbody id="gate-summary">
+          <tr><td colspan="2" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+      <div class="split">
+        <div>
+          <h3>Resolved By Day (Live)</h3>
+          <div id="byday-live" class="stack dim">loading…</div>
+        </div>
+        <div>
+          <h3>Resolved By Day (Backfill)</h3>
+          <div id="byday-backfill" class="stack dim">loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>File Freshness</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Exists</th>
+            <th>Size</th>
+            <th>Age</th>
+          </tr>
+        </thead>
+        <tbody id="files">
+          <tr><td colspan="4" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Immediate Kill Switches</h2>
+      <div class="stack">
+        <code id="kill-wave2">screen -S wave2_live -X quit</code>
+        <code id="kill-btc5m">screen -S recorder -X quit</code>
+        <code id="kill-dash">screen -S dashv2 -X quit</code>
+        <code id="kill-all">screen -S wave2_live -X quit && screen -S recorder -X quit && screen -S dashv2 -X quit</code>
+      </div>
+    </section>
+  </main>
+  <script src="/static/ops_dashboard.js?v={{ asset_version }}"></script>
+</body>
+</html>

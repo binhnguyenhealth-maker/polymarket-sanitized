@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polybot"
+version = "0.1.0"
+description = "Alpha-study-first Polymarket trading bot foundation."
+requires-python = ">=3.11"
+# F3 fix: this is the single source of truth for runtime dependencies.
+# Every package imported by `src/polybot/` or required at runtime belongs
+# here. `requirements.txt` is preserved as a convenience file for `pip
+# install -r requirements.txt` but must stay in sync with this list.
+dependencies = [
+    # HTTP / network
+    "aiohttp>=3.10.0",
+    "httpx[http2]>=0.27.0",
+    "requests>=2.32.0",
+    "websockets>=15.0.1",
+    # Lighter official SDK (read-only Phase A adapter)
+    "lighter==1.0.0",
+    # GraphQL client (Goldsky subgraph)
+    "gql>=3.5.0",
+    # Data / analytics
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pyarrow>=18.0.0",
+    "scipy>=1.12.0",
+    # Dashboard (FastAPI + Uvicorn)
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "streamlit>=1.45.0",
+    "plotly>=5.22.0",
+    # Polymarket CLOB client (live trading path)
+    "py-clob-client==0.34.6",
+    # Config / env
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "PyYAML>=6.0.0",
+]
+
+# Optional extras for research / model training / hyperparameter tuning.
+# Install with: pip install -e ".[research]"
+[project.optional-dependencies]
+research = [
+    "scikit-learn>=1.4.0",
+    "optuna>=3.6.0",
+]
+
+[project.scripts]
+polybot = "polybot.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Wave 2 §8 — split unit tests (default gate) from integration tests (opt-in).
+# Integration tests hit live APIs (Gamma / Polygon RPC / data-api) and are
+# flaky in CI. Default `pytest` EXCLUDES them via the `addopts` setting.
+# Opt-in run: `pytest -m integration` (manually on Day 1 / Day 7 verification).
+[tool.pytest.ini_options]
+markers = [
+    "integration: live network tests; opt-in only via `pytest -m integration`",
+]
+addopts = "-m 'not integration'"

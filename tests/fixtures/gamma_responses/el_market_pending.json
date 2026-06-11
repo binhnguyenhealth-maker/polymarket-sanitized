@@ -1,0 +1,22 @@
+{
+  "slug": "macron-out-by-june-30-2026-273",
+  "event_slug": "macron-out-in-2025",
+  "question": "Macron out by June 30, 2026?",
+  "category": null,
+  "tags": [
+    "france",
+    "politics",
+    "macron",
+    "world",
+    "2025-predictions",
+    "resign"
+  ],
+  "feeRate": null,
+  "feeExponent": null,
+  "endDate": "2026-06-30T12:00:00Z",
+  "closedTime": null,
+  "resolvedBy": "0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7",
+  "active": true,
+  "closed": false,
+  "archived": false
+}

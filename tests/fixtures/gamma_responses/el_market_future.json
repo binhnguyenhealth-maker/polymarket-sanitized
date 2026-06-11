@@ -1,0 +1,21 @@
+{
+  "slug": "will-the-next-us-x-iran-diplomatic-meeting-be-on-april-22",
+  "event_slug": "next-us-x-iran-diplomatic-meeting-on",
+  "question": "Will the next US x Iran diplomatic meeting be on April 22?",
+  "category": null,
+  "tags": [
+    "politics",
+    "geopolitics",
+    "diplomacy-ceasefire",
+    "trump-iran",
+    "iran"
+  ],
+  "feeRate": null,
+  "feeExponent": null,
+  "endDate": "2026-05-10T00:00:00Z",
+  "closedTime": null,
+  "resolvedBy": "0x69c47De9D4D3Dad79590d61b9e05918E03775f24",
+  "active": true,
+  "closed": false,
+  "archived": false
+}

@@ -1,0 +1,26 @@
+# F3: runtime deps live in pyproject.toml. This file is a convenience
+# mirror for operators who prefer `pip install -r requirements.txt` over
+# `pip install -e .`. Keep in sync with pyproject.toml [project.dependencies].
+#
+# Install with one of:
+#   pip install -e .                         # canonical (reads pyproject.toml)
+#   pip install -r requirements.txt          # mirror
+#   pip install -e ".[research]"             # add sklearn/optuna extras
+aiohttp>=3.10.0
+httpx[http2]>=0.27.0
+requests>=2.32.0
+websockets>=15.0.1
+lighter==1.0.0
+gql>=3.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+pyarrow>=18.0.0
+scipy>=1.12.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+streamlit>=1.45.0
+plotly>=5.22.0
+py-clob-client==0.34.6
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.0

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POLYBOT</title>
+  <link rel="stylesheet" href="/static/dashboard_v3.css?v={{ asset_version }}">
+</head>
+<body>
+  <main id="page">
+
+    <header id="topbar">
+      <span class="brand">POLYBOT</span>
+      <span class="tb-item" id="tb-status">STATUS:<span class="v">—</span></span>
+      <span class="tb-item" id="tb-procs">PROCS:<span class="v">—</span></span>
+      <span class="tb-item" id="tb-hb">HEARTBEAT:<span class="v">—</span></span>
+      <span class="tb-item" id="tb-fill">LAST TRADE:<span class="v">—</span></span>
+      <span class="tb-item" id="tb-warn">WARN:<span class="v">—</span></span>
+      <span class="tb-spacer"></span>
+      <span class="tb-item dim" id="tb-clock">—</span>
+    </header>
+
+    <section id="mission">
+      <div class="mission-line" id="mission-line">
+        <span class="mission-title">MISSION</span>
+        Log <span style="color:var(--fg);font-weight:600">500 clean trades</span> so research can begin.
+      </div>
+      <div class="mission-line">
+        <span class="dim">cutover</span> <span id="mission-cutover">—</span><span class="sep">│</span><span class="dim">elapsed</span> <span id="mission-elapsed">—</span>
+      </div>
+    </section>
+
+    <!-- Wave 2 Pipeline Health card (Codex roadmap §B). Powered by
+         /api/wave2_pipeline_health; fed by `pollPipelineHealth()` in
+         dashboard_v3.js. -->
+    <section id="pipeline-health" class="block">
+      <div class="section-title" data-section="§03">Wave 2 · Pipeline Health<span class="right">7 stages · poll every 1s</span></div>
+      <div id="pipeline-health-active-blocker" class="ph-blocker">—</div>
+      <div id="pipeline-health-strip" class="ph-strip">
+        <span class="dim">loading…</span>
+      </div>
+      <div id="pipeline-health-flow" class="ph-flow dim">—</div>
+    </section>
+
+    <!-- Wave 2 v0.2 vs v0.2b comparison card (Codex roadmap §C). Powered
+         by /api/wave2_variant_compare; fed by `pollVariantCompare()`. -->
+    <section id="variant-compare" class="block">
+      <div class="section-title" data-section="§04">Wave 2 · v0.2 vs v0.2b<span class="right">parallel run since cutover</span></div>
+      <table class="vc-table">
+        <thead>
+          <tr>
+            <th>METRIC</th>
+            <th id="vc-h-v02">v0.2 (axis2)</th>
+            <th id="vc-h-v02b">v0.2b (axis2b)</th>
+          </tr>
+        </thead>
+        <tbody id="variant-compare-body">
+          <tr><td colspan="3" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Decision evidence ledger. This is the operator-safe view: it separates
+         contaminated archive, clean-prefix salvage, and fresh post-cleanup
+         paper rows. Powered by /api/evidence_ledger. -->
+    <section id="evidence-ledger" class="block">
+      <div class="section-title" data-section="§04b">Decision Evidence Ledger<span class="right">paper only · no live-money signal</span></div>
+      <div id="evidence-ledger-verdict" class="ledger-verdict dim">loading…</div>
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>BUCKET</th>
+            <th>ALPHA LABEL</th>
+            <th>STATUS</th>
+            <th>N_EFF</th>
+            <th>NET PNL</th>
+            <th>CS</th>
+            <th>WARNING</th>
+          </tr>
+        </thead>
+        <tbody id="evidence-ledger-body">
+          <tr><td colspan="7" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="progress-hero">
+      <div class="section-title" data-section="§05">Clean trades toward 500</div>
+      <div class="hero-left">
+        <div class="hero-row">
+          <span class="hero-count" id="hero-count">—</span>
+          <span class="hero-pct" id="hero-pct">—%</span>
+          <span class="hero-togo" id="hero-togo">— to go</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar-frame">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="derivation">
+          <div class="deriv-row"><span class="deriv-k">rate since cutover</span><span class="deriv-v" id="deriv-rate-cutover">—</span></div>
+          <div class="deriv-row"><span class="deriv-k">rate last 12h</span><span class="deriv-v" id="deriv-rate-12h">—</span></div>
+          <div class="deriv-row"><span class="deriv-k">remaining</span><span class="deriv-v" id="deriv-remaining">—</span></div>
+          <div class="deriv-row"><span class="deriv-k">ETA · conservative</span><span class="deriv-v" id="deriv-eta-conservative">—</span></div>
+          <div class="deriv-row good"><span class="deriv-k">ETA · last 12h rate</span><span class="deriv-v" id="deriv-eta-recent">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="breakdown" class="block">
+      <div class="section-title" data-section="§06">Resolve breakdown<span class="right">all events since cutover</span></div>
+      <table class="breakdown-table">
+        <tbody id="breakdown-body">
+          <tr><td colspan="2" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="e6-monitor" class="block">
+      <div class="section-title" data-section="§07">E6 · direction-split monitor<span class="right">PRE/POST × BUY_YES/BUY_NO</span></div>
+      <div class="dim" id="e6-caption">
+        Lock commit <code>39f490b</code> at <span id="e6-lock-iso">—</span>.
+        BUY_NO holdout progress: <span id="e6-holdout-progress">—</span>
+      </div>
+      <table class="breakdown-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>DIRECTION</th>
+            <th>N</th>
+            <th>WINS</th>
+            <th>WR</th>
+            <th>PNL</th>
+            <th>$/SHARE</th>
+          </tr>
+        </thead>
+        <tbody id="e6-body">
+          <tr><td colspan="7" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="recent-resolves" class="block">
+      <div class="section-title" data-section="§08">Last resolves<span class="right">most recent 10</span></div>
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>TIME (UTC)</th>
+            <th>ASSET</th>
+            <th>DUR</th>
+            <th>BET</th>
+            <th>RESOLUTION</th>
+            <th>FILL</th>
+            <th>OPEN</th>
+            <th>CLOSE</th>
+            <th>PNL</th>
+            <th>CLEAN</th>
+          </tr>
+        </thead>
+        <tbody id="recent-body">
+          <tr><td colspan="10" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="histogram" class="block">
+      <div class="section-title" data-section="§09">Clean trades by hour<span class="right">last 24h UTC</span></div>
+      <div id="histogram-body" class="histogram">
+        <div class="dim">loading…</div>
+      </div>
+    </section>
+
+    <section id="data-health" class="block">
+      <div class="section-title" data-section="§10">Data Health</div>
+      <table class="health-table">
+        <tbody id="data-health-body">
+          <tr><td class="dim">loading…</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="bot-health" class="block">
+      <div class="section-title" data-section="§11">Bot Health</div>
+      <table class="health-table">
+        <tbody id="bot-health-body">
+          <tr><td class="dim">loading…</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="noncrypto-obs" class="block">
+      <div class="section-title" data-section="§12">Non-crypto observations<span class="right">Wave 2 pivot · observation only</span></div>
+      <div class="dim" id="noncrypto-caption">
+        Observation-only pivot — EL primary, NE fallback. Throughput bucketed
+        by <code>poll_timestamp_ms</code> UTC date per v3 addendum §B.3.
+      </div>
+      <table class="health-table">
+        <tbody id="noncrypto-summary-body">
+          <tr><td class="dim">loading…</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="section-title" data-section="" style="margin-top:14px">Resolved per day</div>
+      <div id="noncrypto-perday-body" class="histogram">
+        <div class="dim">loading…</div>
+      </div>
+      <div class="section-title" data-section="" style="margin-top:14px">Fee-source distribution</div>
+      <table class="breakdown-table">
+        <tbody id="noncrypto-fee-body">
+          <tr><td colspan="2" class="dim">loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="timeline" class="block">
+      <div class="section-title" data-section="§13a">Timeline</div>
+      <table class="timeline-table">
+        <tbody id="timeline-body">
+          <tr><td class="dim">loading…</td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="today" class="block">
+      <div class="section-title" data-section="§13b">Today</div>
+      <table class="today-table">
+        <tbody id="today-body">
+          <tr><td class="dim">loading…</td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- AXIS-2 V0.2 mount point (Patch 2026-04-24 Fix 2).
+         dashboard_v3.js::axis2EnsureTabMarkup() populates this section.
+         If absent, the JS falls back to appending to <body>; presence
+         here keeps the axis-2 panel inside <main> with matching CSS. -->
+    <section id="shadow-v0-2-tab" class="axis2-tab" data-axis="axis-2"></section>
+
+  </main>
+  <script src="/static/dashboard_v3.js?v={{ asset_version }}"></script>
+</body>
+</html>

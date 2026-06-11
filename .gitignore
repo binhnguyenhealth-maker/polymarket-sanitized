@@ -1,0 +1,46 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Data (local only, do not commit large files)
+data/
+logs/
+results/
+*.db
+*.sqlite
+*.parquet
+results.tsv
+
+# Virtual environments
+.venv/
+venv/
+
+# pmxt sidecar artifacts
+.pmxt/
+
+# Local agent/tool state (per-session, not shared)
+.claude/scheduled_tasks.lock
+.firecrawl/
+
+# Scratch directory — cached artifacts, can be large (>100 MB), not
+# part of the source tree. Individual files here can be force-added
+# with `git add -f` when they're small and worth committing.
+scratch/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
