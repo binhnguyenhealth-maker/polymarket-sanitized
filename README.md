@@ -1,84 +1,90 @@
-# Prediction Market Research Toolkit Sanitized Snapshot
+# Polymarket Research Automation
 
-This public snapshot preserves the research and paper-simulation structure of a
-prediction-market analytics project while excluding private runbooks, generated
-results, live execution configuration, wallet tracking, and local credentials.
+Public code-review snapshot of a research-first Polymarket trading bot for
+studying market data, simulating paper strategies, recording append-only
+evidence, and reviewing research in operational dashboards.
 
-The code is intended as portfolio context for agentic research operations. It is
-not a live trading release.
+## What Is Implemented
 
-## Included Scope
+- Polymarket market-data adapters for CLOB WebSocket events and Gamma/UMA
+  research workflows.
+- Market discovery, five-minute-window recording, paper fills, position sizing,
+  fee modeling, and multi-lane strategy evaluation.
+- Append-only JSONL journals, state checkpoints, evidence-tier reporting, and
+  explicit confidence/decision-grade ceilings.
+- FastAPI, Streamlit, and browser dashboards for research metrics, pipeline
+  health, paper outcomes, and evidence review.
+- Tests for feed normalization, paper-trading behavior, risk gates, market
+  classification, dashboards, and audit invariants.
 
-- Python package structure for research workflows.
-- Paper-mode simulation and analytics components.
-- Tests and fixtures that do not require private credentials.
-- Public-facing project metadata.
+## Safety Boundary
 
-## Excluded Scope
+This repository is portfolio and research code, not a live trading release.
+Paper and observation workflows are the intended review surface. The public
+snapshot excludes private runbooks, generated results, wallet material, local
+credentials, and deployment configuration. Although some configuration types
+and client dependencies for safety-gated live execution remain visible for code
+review, do not treat this repository as production execution software or as an
+autonomous live-trading system.
 
-- `.env` files, wallet material, and account keys.
-- Live execution docs and deployment scripts.
-- Generated results, uploaded analysis packs, and private coordination notes.
-- Local logs, screenshots, databases, and datasets.
+No profitability, production use, customer adoption, or affiliation with
+Polymarket is claimed.
 
-## Original Project Theme
+## Inspect and Validate
 
-Research-first paper market-making prototype for public market data. It can
-simulate decisions and log paper outcomes, while live order placement remains
-outside this sanitized snapshot.
-
-## Safety Defaults
-
-- Default mode is `paper`.
-- No private keys belong in this repo.
-- Live configuration and signing paths are intentionally excluded.
-- This snapshot should be treated as research code only.
-
-## Setup
+Python 3.11 or later is required.
 
 ```bash
 python3 -m pip install -e .
+PYTHONPATH=src python3 -m pytest \
+  tests/test_ws_adapter.py \
+  tests/test_paper_trading_engine.py \
+  tests/test_evidence_ledger.py
 ```
 
-Run paper mode:
+Run the repository's broader default test gate with:
 
 ```bash
-python main.py --mode paper --symbols BTC ETH
+make test
 ```
 
-If your shell does not provide `python`, use:
+The public snapshot does not expose a single turnkey Polymarket runner. The
+focused tests above are the reproducible entry point for inspecting the market
+adapter, paper engine, and evidence ledger without live credentials.
 
-```bash
-python3 main.py --mode paper --symbols BTC ETH
-```
+## Repository Map
 
-For a short smoke run:
+| Path | Purpose |
+| --- | --- |
+| `src/polybot/adapters/` | Polymarket market-event ingestion and normalization |
+| `src/polybot/research/` | Discovery, recording, paper simulation, strategy lanes, and evidence evaluation |
+| `src/polybot/dashboard/` | FastAPI, Streamlit, HTML, CSS, and JavaScript research views |
+| `src/polybot/autotrade/` | Isolated read-only Lighter scanner with append-only scan ledgers |
+| `src/hyperliquid_mm/` | Separate Hyperliquid paper market-making prototype |
+| `tests/` | Unit, regression, adversarial, dashboard, and opt-in integration coverage |
 
-```bash
-python3 main.py --mode paper --symbols BTC ETH --max-events 20
-```
+## Research and Operating Rigor
 
-Paper decisions and fills are logged to:
+- Paper orders and scan events use append-only journals; mutable state is kept
+  separately as a checkpoint.
+- Evidence reporting separates contaminated, hypothesis-only, observation-only,
+  and eligible decision-grade buckets instead of blending them.
+- Research gates cover fees, spread/depth, stale feeds, data provenance,
+  confidence, resolution sources, kill switches, and no-mutation contracts.
+- Integration tests that call live APIs are explicitly marked and excluded from
+  the default `pytest` gate.
 
-```text
-data/hyperliquid_mm/paper.sqlite3
-```
+## Separate Hyperliquid Paper Component
 
-## Implemented MVP Components
+The repository also contains a distinct Hyperliquid paper market-making
+prototype. It is not presented as Polymarket functionality. The public snapshot
+does not include every module referenced by its top-level runner or focused
+tests; treat that directory as code-review context rather than a runnable demo.
 
-- Async Hyperliquid WebSocket client for `l2Book`, `trades`, `allMids`, and
-  `activeAssetCtx`.
-- Local book, mid, spread, depth, imbalance, trade-flow, volatility, funding,
-  open-interest, and inventory state.
-- Rule-based Avellaneda-Stoikov-inspired quote generation.
-- Paper fill simulation from trade-through and crossed-book events.
-- Risk engine with stale data, spread, depth, inventory, loss, drawdown,
-  order-rate, cancel-rate, and kill-switch checks.
-- SQLite logging for every quote decision and paper fill.
-- Replay/backtest stubs that consume JSONL event shapes.
+## Technology
 
-## References
+Python, asyncio, WebSockets, HTTPX/aiohttp, pandas, NumPy, SciPy, SQLite,
+FastAPI, Uvicorn, Streamlit, Plotly, pytest, Polymarket CLOB tooling, and UMA
+resolution data.
 
-- Hyperliquid WebSocket docs: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket
-- Hyperliquid subscription docs: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions
-- Hyperliquid exchange endpoint docs: https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint
+See [`PUBLIC_SNAPSHOT.md`](PUBLIC_SNAPSHOT.md) for the publication boundary.
