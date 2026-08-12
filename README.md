@@ -42,12 +42,6 @@ PYTHONPATH=src python3 -m pytest \
   tests/test_evidence_ledger.py
 ```
 
-Run the repository's broader default test gate with:
-
-```bash
-make test
-```
-
 The public snapshot does not expose a single turnkey Polymarket runner. The
 focused tests above are the reproducible entry point for inspecting the market
 adapter, paper engine, and evidence ledger without live credentials.
